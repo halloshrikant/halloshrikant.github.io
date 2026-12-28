@@ -1,19 +1,37 @@
 ---
 layout: default
+wide: true
 ---
-{% assign featured = site.posts | where: "featured", true | first %}
+{% assign guides = site.learn | sort: "n" %}
 <div class="hero">
-  <h1>How do AI agents work? Run one and see.</h1>
-  <p class="lead">Pick a question, then press Next step. No sign-up and no code.</p>
+  <h1>Understand AI, one idea at a time</h1>
+  <p class="lead">{{ guides.size }} short guides, from skills and agents to RAG, guardrails and AGI. Plain words, clear diagrams and working code.</p>
+  {% include search.html %}
+  <p class="progress" data-progress="{{ guides.size }}" hidden></p>
 </div>
-{% include agent-demo.html %}
-<p class="actions"><a class="button" href="{{ featured.url | relative_url }}">Read the simple guide</a> <a href="{{ featured.repo }}">Get the code</a></p>
-<section>
-  <h2>More articles</h2>
-  {% assign others = site.posts | where_exp: "p", "p.featured != true" | slice: 0, 6 %}
-  {% include article-list.html posts=others %}
+<section class="feature">
+  <h2>Start here: teach AI to work your way</h2>
+  <p class="lead">A skill is a set of instructions an AI agent opens when it needs them. Write it once and stop repeating yourself.</p>
+  {% include flow.html steps="You ask|“Summarise this meeting”;Agent finds your skill|From its name and description;Follows your steps|In the format you chose" %}
+  <h3>Make one now</h3>
+  {% include skill-builder.html %}
+  <p class="actions"><a class="button" href="{{ '/learn/create-a-skill/' | relative_url }}">See how to use it</a> <a href="{{ '/learn/agent-skills/' | relative_url }}">What is a skill?</a></p>
 </section>
 <section>
-  <h2>Projects to use or fork</h2>
-  {% include project-list.html %}
+  <h2>Pick a path</h2>
+  <div class="paths">{% for p in site.data.paths %}
+    <div><h3>{{ p.name }}</h3><p>{{ p.about }}</p><ol>{% for s in p.steps %}{% assign t = guides | where: "key", s | first %}<li data-topic="{{ t.key }}"><a href="{{ t.url | relative_url }}">{{ t.label | escape }}</a></li>{% endfor %}</ol></div>{% endfor %}
+  </div>
+</section>
+<section>
+  <h2>All topics</h2>
+  <div class="map">{% for g in site.data.groups %}{% assign list = guides | where: "group", g.key %}
+    <div><h3><a href="{{ '/learn/' | relative_url }}#{{ g.key }}">{{ g.name }}</a></h3><ul>{% for t in list %}<li data-topic="{{ t.key }}"><a href="{{ t.url | relative_url }}">{{ t.label | escape }}</a></li>{% endfor %}</ul></div>{% endfor %}
+  </div>
+</section>
+<section>
+  <h2>Go deeper, with code</h2>
+  {% assign latest = site.posts | slice: 0, 6 %}
+  {% include article-list.html posts=latest %}
+  <p><a href="{{ '/projects/' | relative_url }}">See the projects you can use or fork</a></p>
 </section>

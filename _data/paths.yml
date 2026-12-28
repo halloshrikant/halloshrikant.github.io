@@ -1,0 +1,9 @@
+- name: I'm new to AI
+  about: No code needed
+  steps: [large-language-models, prompt-engineering, hallucinations, generative-or-agentic, agi]
+- name: I want to build an agent
+  about: From one tool to a team
+  steps: [ai-agents, tool-calling, agent-skills, mcp, workflows-or-agents, orchestration-patterns]
+- name: I'm taking AI to production
+  about: "Safe, tested and affordable"
+  steps: [evals, guardrails, agent-guardrails, prompt-injection, observability, cost-and-speed]

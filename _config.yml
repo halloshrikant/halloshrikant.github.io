@@ -1,6 +1,6 @@
 title: Shrikant Patil
-tagline: Practical AI engineering, with working code
-description: Clear explanations of AI agents, MCP and software architecture, each with a flow diagram and code you can run.
+tagline: AI concepts, made simple
+description: Short, plain guides to AI skills, agents, RAG, GraphRAG, evals, guardrails and AGI, with diagrams and code you can run.
 url: https://halloshrikant.github.io
 baseurl: ""
 lang: en
@@ -22,9 +22,14 @@ collections:
   papers:
     output: true
     permalink: /papers/:name/
+  learn:
+    output: true
+    permalink: /learn/:name/
 defaults:
   - scope: {path: "", type: posts}
     values: {layout: post}
+  - scope: {path: "", type: learn}
+    values: {layout: learn}
   - scope: {path: "", type: papers}
     values: {layout: paper}
   - scope: {path: ""}

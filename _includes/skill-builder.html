@@ -1,0 +1,21 @@
+<div class="builder" data-builder>
+  <form>
+    <fieldset class="examples"><legend>Start from an example</legend>
+      <button type="button" class="chip" data-preset="notes">Meeting notes</button>
+      <button type="button" class="chip" data-preset="review">Code review</button>
+      <button type="button" class="chip" data-preset="report">Weekly report</button>
+      <button type="button" class="chip" data-preset="blank">Blank</button>
+    </fieldset>
+    <label>Skill name <input name="name" maxlength="80" autocomplete="off"></label>
+    <label>What does it do? <textarea name="what" rows="2" maxlength="500"></textarea></label>
+    <label>Use it when… <textarea name="when" rows="2" maxlength="400"></textarea></label>
+    <label>Steps, one on each line <textarea name="steps" rows="5"></textarea></label>
+  </form>
+  <div class="output">
+    <p class="path-name" data-path></p>
+    <pre tabindex="0"><code data-out></code></pre>
+    <p class="hint" data-hint role="status"></p>
+    <p class="controls"><button type="button" data-copy>Copy</button> <button type="button" class="quiet" data-download>Download SKILL.md</button></p>
+  </div>
+  <noscript><p>Turn on JavaScript to use the builder.</p></noscript>
+</div>

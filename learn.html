@@ -1,0 +1,18 @@
+---
+layout: page
+title: All topics
+intro: Short guides to the ideas behind modern AI. Each one has a plain answer, a diagram, and what to watch out for.
+permalink: /learn/
+---
+{% assign guides = site.learn | sort: "n" %}
+{% include search.html %}
+<p class="progress" data-progress="{{ guides.size }}" hidden></p>
+<ul class="jump">{% for g in site.data.groups %}<li><a href="#{{ g.key }}">{{ g.name }}</a></li>{% endfor %}</ul>
+{% for g in site.data.groups %}{% assign list = guides | where: "group", g.key %}
+<section id="{{ g.key }}">
+<h2>{{ g.name }}</h2>
+<p>{{ g.about }}</p>
+<ul class="topics">{% for t in list %}<li data-topic="{{ t.key }}"><a href="{{ t.url | relative_url }}">{{ t.label | escape }}</a><span class="level">{{ t.level }}</span><p>{{ t.answer | escape }}</p></li>{% endfor %}</ul>
+</section>
+{% endfor %}
+<p>Can't find a topic? <a href="{{ site.github_url }}/halloshrikant.github.io/issues/new?title=Topic%20request">Suggest one</a>.</p>

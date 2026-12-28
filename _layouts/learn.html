@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{%- assign guides = site.learn | sort: "n" -%}
+{%- assign group = site.data.groups | where: "key", page.group | first -%}
+<article data-guide="{{ page.key }}">
+<header class="post">
+  <p class="crumb"><a href="{{ '/learn/' | relative_url }}">All topics</a> / <a href="{{ '/learn/' | relative_url }}#{{ page.group }}">{{ group.name }}</a></p>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="lead">{{ page.answer | escape }}</p>
+</header>
+{% include flow.html steps=page.flow tone=page.tone %}
+{{ content }}
+{% if page.article or page.repo %}<p class="repo"><strong>Try it yourself:</strong> {% if page.article %}<a href="{{ page.article | relative_url }}">Read the full article</a>{% endif %}{% if page.article and page.repo %} · {% endif %}{% if page.repo %}<a href="{{ page.repo }}">Get the code</a> · <a href="{{ page.repo }}/fork">Fork it</a>{% endif %}</p>{% endif %}
+<p class="controls"><button type="button" class="quiet" data-done aria-pressed="false" hidden>Mark as read</button></p>
+<h2>Related topics</h2>
+<ul class="related">{% for r in page.related %}{% assign g = guides | where: "key", r | first %}<li><a href="{{ g.url | relative_url }}">{{ g.label | escape }}</a></li>{% endfor %}</ul>
+<h2>Sources and further reading</h2>
+<ul>{% for s in page.sources %}<li><a href="{{ s.url }}">{{ s.title | escape }}</a></li>{% endfor %}</ul>
+</article>
+{%- assign before = page.n | minus: 1 -%}{%- assign after = page.n | plus: 1 -%}
+{%- assign prev = guides | where: "n", before | first -%}{%- assign next = guides | where: "n", after | first -%}
+<nav class="pager" aria-label="More topics">{% if prev %}<a href="{{ prev.url | relative_url }}"><span>Previous</span>{{ prev.label | escape }}</a>{% endif %}{% if next %}<a class="next" href="{{ next.url | relative_url }}"><span>Next</span>{{ next.label | escape }}</a>{% endif %}</nav>

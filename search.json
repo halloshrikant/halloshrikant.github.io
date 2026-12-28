@@ -1,0 +1,4 @@
+---
+---
+{%- assign guides = site.learn | sort: "n" -%}
+[{% for g in guides %}{"t":{{ g.label | jsonify }},"q":{{ g.title | jsonify }},"d":{{ g.answer | jsonify }},"a":{{ g.aliases | join: " " | jsonify }},"u":{{ g.url | relative_url | jsonify }}},{% endfor %}{% for p in site.posts %}{"t":{{ p.title | jsonify }},"q":"Article","d":{{ p.description | jsonify }},"a":{{ p.tags | join: " " | jsonify }},"u":{{ p.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]

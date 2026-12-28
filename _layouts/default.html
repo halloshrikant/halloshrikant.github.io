@@ -8,12 +8,14 @@
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 {% feed_meta %}
 {% seo %}
+<script src="{{ '/assets/site.js' | relative_url }}" defer></script>
 </head>
-<body>
+<body{% if page.wide %} class="wide"{% endif %}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <a class="name" href="{{ '/' | relative_url }}">Shrikant Patil</a>
   <nav aria-label="Main">
+    <a href="{{ '/learn/' | relative_url }}"{% if page.url contains '/learn/' %} aria-current="page"{% endif %}>Topics</a>
     <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Articles</a>
     <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
     {% if site.papers.size > 0 %}<a href="{{ '/papers/' | relative_url }}"{% if page.url contains '/papers/' %} aria-current="page"{% endif %}>Papers</a>{% endif %}

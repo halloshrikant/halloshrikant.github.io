@@ -1,0 +1,8 @@
+- {key: skills, name: Skills, about: Teach an agent how you work}
+- {key: basics, name: AI basics, about: What a model is and how to talk to it}
+- {key: rag, name: RAG and search, about: Answers from your own documents}
+- {key: agents, name: AI agents, about: Models that use tools and finish jobs}
+- {key: multi, name: Multi-agent and orchestration, about: "Several agents, or fixed steps"}
+- {key: safety, name: Guardrails and safety, about: "Keep people, data and actions safe"}
+- {key: quality, name: Evals and operations, about: "Know it works, and keep it working"}
+- {key: big, name: The big picture, about: "AGI, agentic AI and choosing models"}

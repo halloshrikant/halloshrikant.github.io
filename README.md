@@ -10,6 +10,14 @@ My site: articles, projects and papers on AI engineering. GitHub Pages builds it
 
 An article dated in the future stays hidden until the site is next built after that date.
 
+## Add a topic guide
+
+1. Copy any file in `_learn/`. The file name becomes the address: `_learn/rag.md` is `/learn/rag/`.
+2. Change every field at the top. `key` must match the file name, and `n` sets the order.
+3. Commit. Search, the home page and the Previous and Next links update by themselves.
+
+Groups are in `_data/groups.yml` and reading paths are in `_data/paths.yml`.
+
 ## Draw a flow diagram
 
 ```liquid
