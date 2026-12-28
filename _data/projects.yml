@@ -1,3 +1,8 @@
+- name: Conversational AI assistant
+  about: A complete chat assistant with search, memory, caching, agents, OPA, guardrails, evaluation and monitoring. A small module for each part. No API key needed.
+  repo: https://github.com/halloshrikant/conversational-ai-assistant
+  article: /assistant/
+  start: uv run uvicorn assistant.api:app
 - name: Multi-agent systems with A2A + MCP
   about: Eight runnable lessons that build a team of agents. Works with LangGraph, Google ADK and Strands. No API key needed.
   repo: https://github.com/halloshrikant/multi-agent-a2a-mcp

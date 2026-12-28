@@ -15,11 +15,6 @@ permalink: /fde/
 </div>
 <section>
   <h2>The whole journey</h2>
-  <ol class="journey">{% for m in site.data.modules %}{% assign list = lessons | where: "module", m.key %}<li><a href="#{{ m.key }}"><strong>{{ m.short }}</strong><span>{{ list.size }} lessons</span></a></li>{% endfor %}</ol>
+  {% include journey.html course="fde" %}
 </section>
-{% for m in site.data.modules %}{% assign list = lessons | where: "module", m.key %}
-<section id="{{ m.key }}" class="module">
-  <div><h2>{{ m.name }}</h2><p>{{ m.about }}</p>{% if m.key == "agents" %}<p><a href="https://github.com/halloshrikant/multi-agent-a2a-mcp">Get the code</a> · <a href="https://github.com/halloshrikant/multi-agent-a2a-mcp/fork">Fork it</a></p>{% endif %}</div>
-  <ol start="{{ list.first.n }}">{% for l in list %}<li data-topic="fde:{{ l.key }}"><a href="{{ l.url | relative_url }}">{{ l.label | escape }}</a><p>{{ l.goal | escape }}</p></li>{% endfor %}</ol>
-</section>
-{% endfor %}
+{% include course-modules.html course="fde" code="agents" repo="https://github.com/halloshrikant/multi-agent-a2a-mcp" %}

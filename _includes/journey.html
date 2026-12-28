@@ -1,0 +1,2 @@
+{%- assign lessons = site[include.course] | sort: "n" -%}
+<ol class="journey">{% for m in site.data.modules[include.course] %}{% assign list = lessons | where: "module", m.key %}<li><a href="#{{ m.key }}"><strong>{{ m.short }}</strong><span>{{ list.size }} lessons</span></a></li>{% endfor %}</ol>

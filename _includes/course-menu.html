@@ -1,2 +1,2 @@
-{%- assign lessons = site.fde | sort: "n" -%}
-<ol class="course-menu">{% for m in site.data.modules %}{% assign list = lessons | where: "module", m.key %}<li><strong>{{ m.name }}</strong><ol>{% for l in list %}<li data-topic="fde:{{ l.key }}"><a href="{{ l.url | relative_url }}"{% if l.key == page.key and page.module %} aria-current="page"{% endif %}>{{ l.label | escape }}</a></li>{% endfor %}</ol></li>{% endfor %}</ol>
+{%- assign lessons = site[page.collection] | sort: "n" -%}
+<ol class="course-menu">{% for m in site.data.modules[page.collection] %}{% assign list = lessons | where: "module", m.key %}<li><strong>{{ m.name }}</strong><ol>{% for l in list %}<li data-topic="{{ page.collection }}:{{ l.key }}"><a href="{{ l.url | relative_url }}"{% if l.key == page.key and page.module %} aria-current="page"{% endif %}>{{ l.label | escape }}</a></li>{% endfor %}</ol></li>{% endfor %}</ol>

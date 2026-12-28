@@ -1,0 +1,14 @@
+- key: assistant
+  crumb: Assistant course
+  name: Build a complete AI assistant
+  about: Follow one question from the chat screen to the answer. Every part has a short lesson and its own module on GitHub, from search and memory to agents, OPA and monitoring.
+  repo: https://github.com/halloshrikant/conversational-ai-assistant
+  button: Start building
+  extra: {name: See every tool, url: /assistant/tech-stack/}
+- key: fde
+  crumb: FDE course
+  name: Become a forward deployed engineer
+  about: Take one customer problem from the first conversation to a working team of agents, with a full section on A2A and MCP.
+  repo: https://github.com/halloshrikant/multi-agent-a2a-mcp
+  button: See the course
+  extra: {name: Go to A2A + MCP, url: /fde/a2a-and-mcp/}

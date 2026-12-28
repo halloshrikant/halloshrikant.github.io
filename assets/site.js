@@ -39,20 +39,21 @@
   // Reading progress, kept only in this browser
   const KEY = "topics-read";
   const read = () => { try { return new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch { return new Set(); } };
+  const scope = (k) => k.includes(":") ? `${k.split(":")[0]}:` : "";
   const show = () => {
     const done = read();
     all("[data-topic]").forEach((li) => {
       const on = done.has(li.dataset.topic);
       li.classList.toggle("read", on);
       const mark = li.querySelector(".tick");
-      if (on && !mark) { const t = document.createElement("span"); t.className = "tick"; t.textContent = li.dataset.topic.startsWith("fde:") ? "Done" : "Read"; li.querySelector("a").after(t); }
+      if (on && !mark) { const t = document.createElement("span"); t.className = "tick"; t.textContent = scope(li.dataset.topic) ? "Done" : "Read"; li.querySelector("a").after(t); }
       if (!on) mark?.remove();
     });
     all("[data-progress]").forEach((p) => {
-      const course = p.dataset.scope === "fde:", mine = [...done].filter((k) => k.startsWith("fde:") === course).length;
+      const course = p.dataset.scope || "", mine = [...done].filter((k) => scope(k) === course).length;
       p.hidden = !mine;
       p.textContent = `You've ${course ? "finished" : "read"} ${Math.min(mine, p.dataset.progress)} of ${p.dataset.progress} ${course ? "lessons" : "topics"}. `;
-      const next = all("[data-topic]:not(.read)").find((li) => li.dataset.topic.startsWith("fde:") === course)?.querySelector("a");
+      const next = all("[data-topic]:not(.read)").find((li) => scope(li.dataset.topic) === course)?.querySelector("a");
       if (next) { const a = next.cloneNode(true); a.textContent = `Next: ${next.textContent}`; p.append(a); }
     });
   };

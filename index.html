@@ -5,7 +5,7 @@ wide: true
 {% assign guides = site.learn | sort: "n" %}
 <div class="hero">
   <h1>Understand AI, one idea at a time</h1>
-  <p class="lead">{{ guides.size }} short guides, a free course and working code. Plain words and clear diagrams, from your first skill to a team of agents.</p>
+  <p class="lead">{{ guides.size }} short guides, two free courses and working code. Plain words and clear diagrams, from your first skill to a team of agents.</p>
   {% include search.html %}
   <p class="progress" data-progress="{{ guides.size }}" hidden></p>
 </div>
@@ -19,8 +19,7 @@ wide: true
 </section>
 <section>
   <h2>Pick a path</h2>
-  <div class="course-card"><div><h3><a href="{{ '/fde/' | relative_url }}">Become a forward deployed engineer</a></h3><p>A free course in {{ site.fde.size }} lessons. Take one customer problem from the first conversation to a working team of agents, with a full section on A2A and MCP.</p><p class="actions"><a class="button" href="{{ '/fde/' | relative_url }}">See the course</a> <a href="{{ '/fde/a2a-and-mcp/' | relative_url }}">Go to A2A + MCP</a></p></div>
-  <ol>{% for m in site.data.modules %}<li><a href="{{ '/fde/' | relative_url }}#{{ m.key }}">{{ m.name }}</a></li>{% endfor %}</ol></div>
+  {% for c in site.data.courses %}{% include course-card.html course=c %}{% endfor %}
   <div class="paths">{% for p in site.data.paths %}
     <div><h3>{{ p.name }}</h3><p>{{ p.about }}</p><ol>{% for s in p.steps %}{% assign t = guides | where: "key", s | first %}<li data-topic="{{ t.key }}"><a href="{{ t.url | relative_url }}">{{ t.label | escape }}</a></li>{% endfor %}</ol></div>{% endfor %}
   </div>

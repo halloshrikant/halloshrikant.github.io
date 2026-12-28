@@ -1,0 +1,32 @@
+---
+layout: default
+wide: true
+title: "Build a complete AI assistant: free course with code"
+description: "Build a conversational AI assistant step by step: RAG, memory, caching, tokens, intent, AI routing, agents, OPA, guardrails, evaluation and monitoring. A module on GitHub for every part."
+image: /assets/social/assistant/course.png
+permalink: /assistant/
+---
+{% assign lessons = site.assistant | sort: "n" %}{% assign repo = "https://github.com/halloshrikant/conversational-ai-assistant" %}
+<div class="hero">
+  <h1>Build a complete AI assistant</h1>
+  <p class="lead">Follow one question from the chat screen to the answer. {{ lessons.size }} free lessons, one working project, and a separate module on GitHub for every part. No API key needed.</p>
+  <p class="actions"><a class="button" href="{{ lessons.first.url | relative_url }}">Start the course</a> <a href="{{ repo }}">Get the code</a> <a href="{{ '/assistant/tech-stack/' | relative_url }}">See every tool</a></p>
+  <p class="progress" data-progress="{{ lessons.size }}" data-scope="assistant:" hidden></p>
+</div>
+<section class="flow-page">
+  {% include diagrams/assistant.html %}
+  <div>
+    <h2>One question, nine steps</h2>
+    <p>The numbers match the diagram, the code and the panel you see beside the chat.</p>
+    <table class="parts"><thead><tr><th>Part</th><th>Code</th></tr></thead><tbody>
+    {% assign rows = "Chat screen|ui;API|api.py;Guardrails|safety/guardrails.py;Conversation history|memory/history.py;Intent classifier|brain/intent.py;Answer cache|memory/answer_cache.py;AI routing|brain/router.py;Orchestrator|brain/orchestrator.py;Agent registry|agents/registry.py;Agent cards and SDK|agents/serve.py;OPA policy|safety/policy.rego;Chunking and metadata|rag/chunk.py;Embedding|rag/embed.py;Search|rag/search.py;Reranking|rag/rerank.py;High-code agent|agents/orders.py;Low-code agent|agents/store.agent.yaml;Aggregator|brain/aggregator.py;Tokens and cost|tokens;Monitoring|observe/trace.py" | split: ";" %}
+    {% for r in rows %}{% assign x = r | split: "|" %}<tr><td>{{ x[0] }}</td><td><a href="{{ repo }}/{% if x[1] contains '.' %}blob{% else %}tree{% endif %}/main/assistant/{{ x[1] }}"><code>{{ x[1] }}</code></a></td></tr>{% endfor %}
+    <tr><td>Evaluation</td><td><a href="{{ repo }}/tree/main/evals"><code>evals</code></a></td></tr>
+    </tbody></table>
+  </div>
+</section>
+<section>
+  <h2>The course</h2>
+  {% include journey.html course="assistant" %}
+</section>
+{% include course-modules.html course="assistant" code="start" repo=repo %}

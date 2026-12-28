@@ -156,3 +156,7 @@ div.language-bash pre{padding-right:5rem}
 @media (max-width:30rem){header.site nav{gap:.25rem .95rem;flex-wrap:wrap;font-size:1rem}}
 @media (max-width:43rem){.journey{flex-direction:column;gap:1.5rem}.journey a{display:flex;justify-content:space-between;align-items:baseline}.journey li+li::before{left:50%;top:-1.2rem;transform:translateX(-50%) rotate(135deg)}}
 .hero .progress{margin-top:1.25rem}
+.svg a{text-decoration:none}.svg a:hover .bx,.svg a:focus-visible .bx{fill:var(--good);stroke-width:3}.svg a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.svg .ln.soft{stroke-dasharray:5 5}
+.flow-page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 3rem;align-items:start}.flow-page>div h2{margin-top:1.5rem}.parts td,.parts th{padding:.35rem .6rem .35rem 0}
+.repo ul{margin:.5rem 0;padding-left:1.2rem}
+@media (max-width:56rem){.flow-page{grid-template-columns:minmax(0,1fr)}}

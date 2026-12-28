@@ -1,25 +1,30 @@
 ---
 layout: default
 ---
-{%- assign lessons = site.fde | sort: "n" -%}
-{%- assign module = site.data.modules | where: "key", page.module | first -%}
+{%- assign lessons = site[page.collection] | sort: "n" -%}
+{%- assign course = site.data.courses | where: "key", page.collection | first -%}
+{%- assign module = site.data.modules[page.collection] | where: "key", page.module | first -%}
+{%- capture home -%}/{{ page.collection }}/{%- endcapture -%}
 <div class="course">
 <aside aria-label="Course lessons"><details class="menu-small"><summary>All lessons</summary>{% include course-menu.html %}</details><nav class="menu-large" aria-label="Lessons">{% include course-menu.html %}</nav></aside>
-<article data-guide="fde:{{ page.key }}" data-lesson>
+<article data-guide="{{ page.collection }}:{{ page.key }}" data-lesson>
 <header class="post">
-  <p class="crumb"><a href="{{ '/fde/' | relative_url }}">FDE course</a> / <a href="{{ '/fde/' | relative_url }}#{{ page.module }}">{{ module.name }}</a></p>
+  <p class="crumb"><a href="{{ home | relative_url }}">{{ course.crumb }}</a> / <a href="{{ home | relative_url }}#{{ page.module }}">{{ module.name }}</a></p>
   <h1>{{ page.title | escape }}</h1>
   <p class="lead">{{ page.goal | escape }}</p>
 </header>
-{% if page.diagram == "system" %}{% include diagrams/system.html %}{% elsif page.diagram == "patterns" %}{% include diagrams/patterns.html %}{% elsif page.hideflow %}{% else %}{% include flow.html steps=page.flow %}{% endif %}
+{% if page.diagram == "assistant" %}{% include diagrams/assistant.html %}{% elsif page.diagram == "system" %}{% include diagrams/system.html %}{% elsif page.diagram == "patterns" %}{% include diagrams/patterns.html %}{% elsif page.hideflow %}{% else %}{% include flow.html steps=page.flow %}{% endif %}
 {{ content }}
-{% if page.run or page.repo %}{% assign repo = page.repo | default: "https://github.com/halloshrikant/multi-agent-a2a-mcp" %}<p class="repo"><strong>Code for this lesson:</strong> <a href="{{ repo }}">Get it</a> · <a href="{{ repo }}/fork">Fork it</a>{% if page.run %} · Run <code>{{ page.run }}</code>{% endif %}</p>{% endif %}
+{% assign parts = site.data.stack | where: "lesson", page.key %}{% if page.code and parts.size > 0 %}<h2>Tools for this part</h2>
+<div class="table"><table><thead><tr><th>Part</th><th>Used here</th><th>Run it yourself</th><th>Hosted for you</th></tr></thead><tbody>{% for p in parts %}<tr><td>{{ p.part }}</td><td>{% include tools.html list=p.here %}</td><td>{% include tools.html list=p.self %}</td><td>{% include tools.html list=p.hosted %}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% if page.code %}<div class="repo"><strong>Code for this lesson</strong><ul>{% for c in page.code %}<li><a href="{{ course.repo }}/{% if c contains '.' or c == 'Dockerfile' %}blob{% else %}tree{% endif %}/main/{{ c }}"><code>{{ c }}</code></a></li>{% endfor %}</ul><a href="{{ course.repo }}">Get the whole project</a> · <a href="{{ course.repo }}/fork">Fork it</a></div>
+{% elsif page.run or page.repo %}{% assign repo = page.repo | default: course.repo %}<p class="repo"><strong>Code for this lesson:</strong> <a href="{{ repo }}">Get it</a> · <a href="{{ repo }}/fork">Fork it</a>{% if page.run %} · Run <code>{{ page.run }}</code>{% endif %}</p>{% endif %}
 <p class="controls"><button type="button" data-done aria-pressed="false" hidden>Mark as done</button></p>
 <h2>Go deeper</h2>
 <ul class="related">{% for r in page.related %}{% assign g = site.learn | where: "key", r | first %}<li><a href="{{ g.url | relative_url }}">{{ g.label | escape }}</a></li>{% endfor %}</ul>
 <ul>{% for s in page.sources %}<li><a href="{{ s.url }}">{{ s.title | escape }}</a></li>{% endfor %}</ul>
 {%- assign before = page.n | minus: 1 -%}{%- assign after = page.n | plus: 1 -%}
 {%- assign prev = lessons | where: "n", before | first -%}{%- assign next = lessons | where: "n", after | first -%}
-<nav class="pager" aria-label="More lessons">{% if prev %}<a href="{{ prev.url | relative_url }}"><span>Previous</span>{{ prev.label | escape }}</a>{% endif %}{% if next %}<a class="next" href="{{ next.url | relative_url }}"><span>Next</span>{{ next.label | escape }}</a>{% else %}<a class="next" href="{{ '/fde/' | relative_url }}"><span>Finished</span>Back to the course</a>{% endif %}</nav>
+<nav class="pager" aria-label="More lessons">{% if prev %}<a href="{{ prev.url | relative_url }}"><span>Previous</span>{{ prev.label | escape }}</a>{% endif %}{% if next %}<a class="next" href="{{ next.url | relative_url }}"><span>Next</span>{{ next.label | escape }}</a>{% else %}<a class="next" href="{{ home | relative_url }}"><span>Finished</span>Back to the course</a>{% endif %}</nav>
 </article>
 </div>

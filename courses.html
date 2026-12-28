@@ -1,0 +1,9 @@
+---
+layout: default
+wide: true
+title: "Free AI courses with working code"
+description: "Two free, step-by-step AI courses: build a complete conversational assistant, or become a forward deployed engineer. Clear diagrams, and code you can run or fork."
+permalink: /courses/
+---
+<div class="hero"><h1>Free courses</h1><p class="lead">Short lessons, clear diagrams and code that runs on your laptop without an API key.</p></div>
+{% for c in site.data.courses %}{% include course-card.html course=c %}{% endfor %}

@@ -1,0 +1,7 @@
+- {key: start, name: See the whole thing, short: Start, about: "The complete flow, every tool, and the assistant running on your laptop."}
+- {key: knowledge, name: Find the right facts (RAG), short: Knowledge, about: "Cut documents up, search them by meaning, and keep only what answers the question."}
+- {key: memory, name: Memory and tokens, short: Memory, about: "Remember the chat, reuse answers, and keep the cost under control."}
+- {key: decide, name: Understand and decide, short: Decide, about: "Work out what the user wants, then choose the right model for it."}
+- {key: agents, name: Agents that work together, short: Agents, about: "Build agents with and without code, list them, and join their answers."}
+- {key: safety, name: Keep it safe, short: Safety, about: "Check what goes in and out, and decide who may do what."}
+- {key: run, name: "Show it, measure it, run it", short: Run, about: "The screen, the dashboard, the tests, and the whole system in Docker."}

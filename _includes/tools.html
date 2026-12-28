@@ -1,0 +1,1 @@
+{% for t in include.list %}{% assign x = t | split: "|" %}<a href="{{ x[1] }}">{{ x[0] }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}

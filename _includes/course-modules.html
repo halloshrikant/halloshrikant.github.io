@@ -1,0 +1,7 @@
+{%- assign lessons = site[include.course] | sort: "n" -%}
+{% for m in site.data.modules[include.course] %}{% assign list = lessons | where: "module", m.key %}
+<section id="{{ m.key }}" class="module">
+  <div><h2>{{ m.name }}</h2><p>{{ m.about }}</p>{% if m.key == include.code %}<p><a href="{{ include.repo }}">Get the code</a> · <a href="{{ include.repo }}/fork">Fork it</a></p>{% endif %}</div>
+  <ol start="{{ list.first.n }}">{% for l in list %}<li data-topic="{{ include.course }}:{{ l.key }}"><a href="{{ l.url | relative_url }}">{{ l.label | escape }}</a><p>{{ l.goal | escape }}</p></li>{% endfor %}</ol>
+</section>
+{% endfor %}
