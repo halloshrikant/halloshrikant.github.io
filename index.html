@@ -1,17 +1,19 @@
 ---
 layout: default
 ---
+{% assign featured = site.posts | where: "featured", true | first %}
 <div class="hero">
-  <h1>AI engineering, explained with working code</h1>
-  <p class="lead">Each article covers one idea: what problem it solves, a simple flow diagram, and a repo you can run.</p>
+  <h1>How do AI agents work? Run one and see.</h1>
+  <p class="lead">Pick a question, then press Next step. No sign-up and no code.</p>
 </div>
+{% include agent-demo.html %}
+<p class="actions"><a class="button" href="{{ featured.url | relative_url }}">Read the simple guide</a> <a href="{{ featured.repo }}">Get the code</a></p>
 <section>
-  <h2>Latest articles</h2>
-  {% assign latest = site.posts | slice: 0, 6 %}
-  {% include article-list.html posts=latest %}
-  {% if site.posts.size > 6 %}<p><a href="{{ '/blog/' | relative_url }}">All articles</a></p>{% endif %}
+  <h2>More articles</h2>
+  {% assign others = site.posts | where_exp: "p", "p.featured != true" | slice: 0, 6 %}
+  {% include article-list.html posts=others %}
 </section>
 <section>
-  <h2>Projects to try</h2>
+  <h2>Projects to use or fork</h2>
   {% include project-list.html %}
 </section>

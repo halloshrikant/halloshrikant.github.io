@@ -4,7 +4,7 @@
     <h3><a href="{{ p.repo }}">{{ p.name }}</a></h3>
     <p>{{ p.about }}</p>
     <p class="start">Start with <code>{{ p.start }}</code></p>
-    {% if p.article %}<p><a href="{{ p.article | relative_url }}">Read the article</a></p>{% endif %}
+    {% if p.article %}<p><a href="{{ p.article | relative_url }}">Read the article</a> · <a href="{{ p.repo }}/fork">Fork it</a></p>{% endif %}
   </li>
 {%- endfor %}
 </ul>

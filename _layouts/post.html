@@ -7,6 +7,6 @@ layout: default
   <p class="lead">{{ page.description | escape }}</p>
   {% include meta.html page=page %}
 </header>
-{% if page.repo %}<p class="repo"><strong>Code for this article:</strong> <a href="{{ page.repo }}">{{ page.repo | remove: "https://github.com/" }}</a></p>{% endif %}
+{% if page.repo %}<p class="repo"><strong>Code for this article:</strong> <a href="{{ page.repo }}">{{ page.repo | remove: "https://github.com/" }}</a> · <a href="{{ page.repo }}/fork">Fork it</a></p>{% endif %}
 {{ content }}
 </article>

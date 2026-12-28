@@ -1,0 +1,15 @@
+<div class="agent" data-agent>
+  <fieldset>
+    <legend>Ask the shop's agent</legend>
+    <label><input type="radio" name="order" value="1042" checked> Can I still return the shoes from order 1042?</label>
+    <label><input type="radio" name="order" value="1043"> Can I still return the lamp from order 1043?</label>
+    <label><input type="radio" name="order" value="1044"> Where are the headphones from order 1044?</label>
+  </fieldset>
+  <label class="toggle"><input type="checkbox" data-policy checked> The agent can look up the return policy</label>
+  <ol class="stages" aria-hidden="true"><li data-stage="think">Think</li><li data-stage="act">Act</li><li data-stage="observe">Observe</li><li data-stage="answer">Answer</li></ol>
+  <ol class="log" aria-live="polite" aria-label="What the agent did"></ol>
+  <p class="controls"><button type="button" data-next>Next step</button> <button type="button" class="quiet" data-restart hidden>Start again</button></p>
+  <noscript><p>Turn on JavaScript to run the agent. The guide explains the same steps in words.</p></noscript>
+  <p class="note">A simulation with made-up orders and fixed rules in place of a real AI model. It runs in your browser and sends nothing.</p>
+</div>
+<script src="{{ '/assets/agent-demo.js' | relative_url }}" defer></script>

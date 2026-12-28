@@ -72,7 +72,7 @@ Start your coding agent in that folder and ask:
 
 > Plan gift cards across storefront and payments.
 
-When I tested this with Claude Code, it read the pointers, the sample architecture files and the code in both repos. Its plan changed payments first and storefront second, so nothing would break in between. It also asked useful questions, such as whether a gift card can pay for part of an order.
+In a test with Claude Code, the agent read the pointers, the sample architecture files and the code in both repos. Its plan changed payments first and storefront second, so nothing would break in between. It also asked useful questions, such as whether a gift card can pay for part of an order.
 
 ## Use it with your own repos
 
