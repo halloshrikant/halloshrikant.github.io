@@ -10,6 +10,7 @@ flow: "Lead agent|Splits the job; Specialists|Each does one part; Lead agent|Com
 related: ["orchestration-patterns", "workflows-or-agents", "a2a", "agent-guardrails"]
 aliases: ["multi agent", "subagents", "agent team", "swarm", "crew"]
 sources: [{"title": "How we built our multi-agent research system, Anthropic", "url": "https://www.anthropic.com/engineering/multi-agent-research-system"}]
+course: "/fde/delegation/"
 description: "Several AI agents share a job, each with its own role, tools and context. It helps when work can be split, and adds cost and complexity when it can't."
 image: "/assets/social/learn/multi-agent-systems.png"
 ---

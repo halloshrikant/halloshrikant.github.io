@@ -1,0 +1,6 @@
+- {key: role, name: Know the role, short: Start, about: "What the job is, and how to get your computer ready."}
+- {key: discover, name: Find the right problem, short: Discover, about: "Talk to people, watch the work and agree what success means."}
+- {key: build, name: Design and build, short: Build, about: "Choose the simplest design, connect the data and get a first version in front of a user."}
+- {key: agents, name: Multi-agent systems with A2A + MCP, short: Connect agents, about: "Eight lessons that build one working team of agents. You run every step."}
+- {key: production, name: Get ready for real users, short: Launch, about: "Test it, protect it, deploy it and keep watch."}
+- {key: land, name: Hand over and grow, short: Hand over, about: "Get people using it, pass it on, then build a project of your own."}

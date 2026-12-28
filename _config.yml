@@ -1,6 +1,6 @@
 title: Shrikant Patil
 tagline: AI concepts, made simple
-description: Short, plain guides to AI skills, agents, RAG, GraphRAG, evals, guardrails and AGI, with diagrams and code you can run.
+description: Plain guides to AI skills, agents, RAG, evals and guardrails, and a free course for forward deployed engineers, with diagrams and code you can run.
 url: https://halloshrikant.github.io
 baseurl: ""
 lang: en
@@ -22,6 +22,9 @@ collections:
   papers:
     output: true
     permalink: /papers/:name/
+  fde:
+    output: true
+    permalink: /fde/:name/
   learn:
     output: true
     permalink: /learn/:name/
@@ -30,6 +33,8 @@ defaults:
     values: {layout: post}
   - scope: {path: "", type: learn}
     values: {layout: learn}
+  - scope: {path: "", type: fde}
+    values: {layout: lesson, wide: true}
   - scope: {path: "", type: papers}
     values: {layout: paper}
   - scope: {path: ""}

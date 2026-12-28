@@ -11,6 +11,7 @@ layout: default
 </header>
 {% include flow.html steps=page.flow tone=page.tone %}
 {{ content }}
+{% if page.course %}<p class="repo"><strong>Build it step by step:</strong> <a href="{{ page.course | relative_url }}">Take the free lesson</a></p>{% endif %}
 {% if page.article or page.repo %}<p class="repo"><strong>Try it yourself:</strong> {% if page.article %}<a href="{{ page.article | relative_url }}">Read the full article</a>{% endif %}{% if page.article and page.repo %} · {% endif %}{% if page.repo %}<a href="{{ page.repo }}">Get the code</a> · <a href="{{ page.repo }}/fork">Fork it</a>{% endif %}</p>{% endif %}
 <p class="controls"><button type="button" class="quiet" data-done aria-pressed="false" hidden>Mark as read</button></p>
 <h2>Related topics</h2>

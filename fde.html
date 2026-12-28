@@ -1,0 +1,25 @@
+---
+layout: default
+wide: true
+title: "Forward deployed engineer course: free and hands-on"
+description: "A free, step-by-step course for forward deployed engineers, from finding the problem to launch. Includes eight hands-on lessons on multi-agent systems with A2A and MCP."
+image: /assets/social/fde/course.png
+permalink: /fde/
+---
+{% assign lessons = site.fde | sort: "n" %}
+<div class="hero">
+  <h1>Become a forward deployed engineer</h1>
+  <p class="lead">{{ lessons.size }} free lessons that take one customer problem from the first conversation to a working team of AI agents. Clear steps, diagrams and code you can run without an API key.</p>
+  <p class="actions"><a class="button" href="{{ lessons.first.url | relative_url }}">Start the course</a> <a href="#agents">Go straight to A2A + MCP</a></p>
+  <p class="progress" data-progress="{{ lessons.size }}" data-scope="fde:" hidden></p>
+</div>
+<section>
+  <h2>The whole journey</h2>
+  <ol class="journey">{% for m in site.data.modules %}{% assign list = lessons | where: "module", m.key %}<li><a href="#{{ m.key }}"><strong>{{ m.short }}</strong><span>{{ list.size }} lessons</span></a></li>{% endfor %}</ol>
+</section>
+{% for m in site.data.modules %}{% assign list = lessons | where: "module", m.key %}
+<section id="{{ m.key }}" class="module">
+  <div><h2>{{ m.name }}</h2><p>{{ m.about }}</p>{% if m.key == "agents" %}<p><a href="https://github.com/halloshrikant/multi-agent-a2a-mcp">Get the code</a> · <a href="https://github.com/halloshrikant/multi-agent-a2a-mcp/fork">Fork it</a></p>{% endif %}</div>
+  <ol start="{{ list.first.n }}">{% for l in list %}<li data-topic="fde:{{ l.key }}"><a href="{{ l.url | relative_url }}">{{ l.label | escape }}</a><p>{{ l.goal | escape }}</p></li>{% endfor %}</ol>
+</section>
+{% endfor %}

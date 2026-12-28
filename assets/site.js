@@ -45,30 +45,46 @@
       const on = done.has(li.dataset.topic);
       li.classList.toggle("read", on);
       const mark = li.querySelector(".tick");
-      if (on && !mark) { const t = document.createElement("span"); t.className = "tick"; t.textContent = "Read"; li.querySelector("a").after(t); }
+      if (on && !mark) { const t = document.createElement("span"); t.className = "tick"; t.textContent = li.dataset.topic.startsWith("fde:") ? "Done" : "Read"; li.querySelector("a").after(t); }
       if (!on) mark?.remove();
     });
     all("[data-progress]").forEach((p) => {
-      p.hidden = !done.size;
-      p.textContent = `You've read ${Math.min(done.size, p.dataset.progress)} of ${p.dataset.progress} topics. `;
-      const next = all("[data-topic]:not(.read) a")[0];
+      const course = p.dataset.scope === "fde:", mine = [...done].filter((k) => k.startsWith("fde:") === course).length;
+      p.hidden = !mine;
+      p.textContent = `You've ${course ? "finished" : "read"} ${Math.min(mine, p.dataset.progress)} of ${p.dataset.progress} ${course ? "lessons" : "topics"}. `;
+      const next = all("[data-topic]:not(.read)").find((li) => li.dataset.topic.startsWith("fde:") === course)?.querySelector("a");
       if (next) { const a = next.cloneNode(true); a.textContent = `Next: ${next.textContent}`; p.append(a); }
     });
   };
   const guide = document.querySelector("[data-guide]"), button = document.querySelector("[data-done]");
   if (guide && button) {
-    const draw = () => { const on = read().has(guide.dataset.guide); button.setAttribute("aria-pressed", on); button.textContent = on ? "Read. Undo?" : "Mark as read"; };
+    const draw = () => { const on = read().has(guide.dataset.guide); button.setAttribute("aria-pressed", on); const lesson = "lesson" in guide.dataset; button.textContent = on ? (lesson ? "Done. Undo?" : "Read. Undo?") : lesson ? "Mark as done" : "Mark as read"; };
     button.hidden = false;
     button.addEventListener("click", () => {
       const done = read();
       done.has(guide.dataset.guide) ? done.delete(guide.dataset.guide) : done.add(guide.dataset.guide);
       try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch {}
       draw();
+      show();
     });
     draw();
   }
   show();
   addEventListener("pageshow", (e) => { if (e.persisted) show(); });
+
+  // Copy buttons on lesson code
+  all("[data-lesson] div.highlighter-rouge").forEach((box) => {
+    if (box.classList.contains("language-text") && !box.textContent.includes("[") && !box.textContent.includes("?")) return; // output, not something to reuse
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "copy"; b.textContent = "Copy";
+    b.addEventListener("click", async () => {
+      const code = box.querySelector("code");
+      try { await navigator.clipboard.writeText(code.textContent); b.textContent = "Copied"; }
+      catch { getSelection().selectAllChildren(code); b.textContent = "Selected. Press copy"; }
+      setTimeout(() => (b.textContent = "Copy"), 2000);
+    });
+    box.append(b);
+  });
 
   // Skill builder
   const PRESETS = {

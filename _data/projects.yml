@@ -1,3 +1,8 @@
+- name: Multi-agent systems with A2A + MCP
+  about: Eight runnable lessons that build a team of agents. Works with LangGraph, Google ADK and Strands. No API key needed.
+  repo: https://github.com/halloshrikant/multi-agent-a2a-mcp
+  article: /fde/a2a-and-mcp/
+  start: uv run 1_two_protocols.py
 - name: AI agent from scratch
   about: A small AI agent in plain Python, with no framework. The demo needs no API key. Add your own tool and make it yours.
   repo: https://github.com/halloshrikant/ai-agent-from-scratch

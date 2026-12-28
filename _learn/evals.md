@@ -10,6 +10,7 @@ flow: "Examples|Real questions; Run|Your current system; Score|Against what good
 related: ["llm-as-a-judge", "rag-evaluation", "agent-evaluation"]
 aliases: ["evaluation", "eval", "LLM evaluation", "testing AI", "benchmark", "golden dataset"]
 sources: [{"title": "Demystifying evals for AI agents, Anthropic", "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"}]
+course: "/fde/test-before-release/"
 description: "Evals are tests for AI systems. You run real examples through the system, score the results, and see whether a change made it better or worse."
 image: "/assets/social/learn/evals.png"
 ---

@@ -10,6 +10,7 @@ flow: "Request|Gets an ID; Trace|Every model and tool call; Dashboard|Quality, s
 related: ["agent-evaluation", "evals", "cost-and-speed"]
 aliases: ["tracing", "monitoring", "LLMOps", "OpenTelemetry", "Arize", "logging", "drift"]
 sources: [{"title": "OpenTelemetry for generative AI", "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/"}]
+course: "/fde/tracing-and-failures/"
 description: "Observability means recording what your AI system did at each step, so you can find out why it gave a bad answer."
 image: "/assets/social/learn/observability.png"
 ---

@@ -10,6 +10,7 @@ flow: "Agent wants to act|\"Refund 900\"; Policy check|Allowed for this user?; L
 related: ["guardrails", "human-in-the-loop", "prompt-injection", "tool-calling"]
 aliases: ["agent safety", "permissions", "least privilege", "sandbox", "tool guardrails", "agent security"]
 sources: [{"title": "OWASP Top 10 for agentic applications", "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"}]
+course: "/fde/agent-auth/"
 description: "A chatbot can say something wrong. An agent can do something wrong. Agent guardrails control its actions as well as its words."
 image: "/assets/social/learn/agent-guardrails.png"
 ---

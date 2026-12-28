@@ -10,6 +10,7 @@ flow: "Your agent|Needs a specialist; Agent card|Says what the other can do; Tas
 related: ["mcp", "multi-agent-systems", "agent-guardrails"]
 aliases: ["agent2agent", "agent to agent", "agent card", "interoperability"]
 sources: [{"title": "A2A protocol", "url": "https://a2a-protocol.org/latest/"}]
+course: "/fde/a2a-and-mcp/"
 description: "Agent2Agent (A2A) is an open standard that lets agents built by different teams or companies find each other and work together."
 image: "/assets/social/learn/a2a.png"
 ---

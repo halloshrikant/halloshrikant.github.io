@@ -10,6 +10,7 @@ flow: "Understand the work|Fixed or open-ended?; Pick a pattern|The simplest tha
 related: ["multi-agent-systems", "workflows-or-agents", "react-and-planning"]
 aliases: ["orchestrator", "supervisor", "router", "parallelization", "handoff", "evaluator-optimizer", "agent patterns", "orchestration"]
 sources: [{"title": "Building effective agents, Anthropic", "url": "https://www.anthropic.com/engineering/building-effective-agents"}]
+course: "/fde/agent-team-patterns/"
 description: "Most systems use a few simple patterns: a chain, a router, parallel work, a lead with workers, a maker with a checker, or a handoff."
 image: "/assets/social/learn/orchestration-patterns.png"
 ---

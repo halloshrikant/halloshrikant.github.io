@@ -18,6 +18,14 @@ An article dated in the future stays hidden until the site is next built after t
 
 Groups are in `_data/groups.yml` and reading paths are in `_data/paths.yml`.
 
+## Add a course lesson
+
+1. Copy any file in `_fde/`. The file name becomes the address: `_fde/deploy.md` is `/fde/deploy/`.
+2. Change every field at the top. `key` must match the file name, `n` sets the order and `module` is one of the keys in `_data/modules.yml`.
+3. Commit. The course page, lesson menu, search and Previous and Next links update by themselves.
+
+The larger diagrams are in `_includes/diagrams/`.
+
 ## Draw a flow diagram
 
 ```liquid

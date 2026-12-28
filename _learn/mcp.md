@@ -12,6 +12,7 @@ aliases: ["model context protocol", "MCP server", "connectors", "integrations"]
 article: "/blog/mcp-search-and-execute/"
 repo: "https://github.com/halloshrikant/mcp-search-execute-demo"
 sources: [{"title": "MCP introduction", "url": "https://modelcontextprotocol.io/docs/getting-started/intro"}]
+course: "/fde/connect-data/"
 description: "The Model Context Protocol (MCP) is an open standard for connecting AI apps to tools and data. Build a connection once, and any app that supports MCP can use it."
 image: "/assets/social/learn/mcp.png"
 ---
