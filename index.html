@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<div class="hero">
+  <h1>AI engineering, explained with working code</h1>
+  <p class="lead">Each article covers one idea: what problem it solves, a simple flow diagram, and a repo you can run.</p>
+</div>
+<section>
+  <h2>Latest articles</h2>
+  {% assign latest = site.posts | slice: 0, 6 %}
+  {% include article-list.html posts=latest %}
+  {% if site.posts.size > 6 %}<p><a href="{{ '/blog/' | relative_url }}">All articles</a></p>{% endif %}
+</section>
+<section>
+  <h2>Projects to try</h2>
+  {% include project-list.html %}
+</section>

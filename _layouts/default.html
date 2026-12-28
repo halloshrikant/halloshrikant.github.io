@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+{% feed_meta %}
+{% seo %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="name" href="{{ '/' | relative_url }}">Shrikant Patil</a>
+  <nav aria-label="Main">
+    <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Articles</a>
+    <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
+    {% if site.papers.size > 0 %}<a href="{{ '/papers/' | relative_url }}"{% if page.url contains '/papers/' %} aria-current="page"{% endif %}>Papers</a>{% endif %}
+    <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+  </nav>
+</header>
+<main id="main">
+{{ content }}
+</main>
+<footer class="site">
+  <span>Shrikant Patil</span>
+  <a href="{{ site.github_url }}">GitHub</a>
+  <a href="{{ site.linkedin_url }}">LinkedIn</a>
+  <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+</footer>
+</body>
+</html>

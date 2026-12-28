@@ -1,0 +1,11 @@
+---
+layout: page
+title: Papers
+permalink: /papers/
+sitemap: false
+---
+{% assign papers = site.papers | sort: "date" | reverse %}
+{% if papers.size == 0 %}<p>No papers yet. <a href="{{ '/blog/' | relative_url }}">Read the articles</a> instead.</p>{% endif %}
+<ul class="articles">
+{% for p in papers %}<li><h3><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></h3><p>{{ p.abstract | truncatewords: 40 }}</p><p class="meta"><span>{{ p.status }}</span></p></li>{% endfor %}
+</ul>

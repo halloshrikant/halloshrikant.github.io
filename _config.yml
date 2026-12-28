@@ -1,0 +1,30 @@
+title: Shrikant Patil
+tagline: Practical AI engineering, with working code
+description: Clear explanations of AI agents, MCP and software architecture, each with a flow diagram and code you can run.
+url: https://halloshrikant.github.io
+baseurl: ""
+lang: en
+author:
+  name: Shrikant Patil
+  url: https://www.linkedin.com/in/shrikant-patil-tech/
+github_url: https://github.com/halloshrikant
+linkedin_url: https://www.linkedin.com/in/shrikant-patil-tech/
+social:
+  name: Shrikant Patil
+  links:
+    - https://github.com/halloshrikant
+    - https://www.linkedin.com/in/shrikant-patil-tech/
+permalink: /blog/:title/
+plugins: [jekyll-feed, jekyll-seo-tag, jekyll-sitemap]
+collections:
+  papers:
+    output: true
+    permalink: /papers/:name/
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}
+  - scope: {path: "", type: papers}
+    values: {layout: paper}
+  - scope: {path: ""}
+    values: {image: /assets/social/default.png}
+exclude: [README.md, LICENSE, Gemfile, Gemfile.lock]

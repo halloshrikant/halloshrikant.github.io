@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article>
+<header class="post">
+  <h1>{{ page.title | escape }}</h1>
+  <p class="meta"><span>{{ page.authors | default: site.author.name }}</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time><span>{{ page.status }}</span></p>
+</header>
+<p class="repo">{% if page.pdf %}<a href="{{ page.pdf | relative_url }}">Read the PDF</a>{% endif %}{% if page.doi %} <a href="https://doi.org/{{ page.doi }}">DOI {{ page.doi }}</a>{% endif %}{% if page.repo %} <a href="{{ page.repo }}">Code and data</a>{% endif %}</p>
+<h2>Abstract</h2>
+<p>{{ page.abstract }}</p>
+{{ content }}
+</article>

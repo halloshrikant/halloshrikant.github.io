@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article>
+<header class="post">
+  <h1>{{ page.title | escape }}</h1>
+  <p class="lead">{{ page.description | escape }}</p>
+  {% include meta.html page=page %}
+</header>
+{% if page.repo %}<p class="repo"><strong>Code for this article:</strong> <a href="{{ page.repo }}">{{ page.repo | remove: "https://github.com/" }}</a></p>{% endif %}
+{{ content }}
+</article>

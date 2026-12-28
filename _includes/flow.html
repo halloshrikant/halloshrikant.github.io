@@ -1,0 +1,7 @@
+{%- comment -%}
+One-line flow diagram. Separate steps with ";" and a title from its note with "|".
+{% raw %}{% include flow.html label="What it shows" steps="Agent|Plans the task; search()|Finds endpoints" tone="good" %}{% endraw %}
+tone: good (default), warn or plain
+{%- endcomment -%}
+{%- assign flow_steps = include.steps | split: ";" -%}
+<figure class="flow flow-{{ include.tone | default: 'good' }}">{% if include.label %}<figcaption>{{ include.label }}</figcaption>{% endif %}<ol>{% for s in flow_steps %}{% assign p = s | split: "|" %}<li><div><strong>{{ p[0] | strip | escape }}</strong>{% if p[1] %}<span>{{ p[1] | strip | escape }}</span>{% endif %}</div></li>{% endfor %}</ol></figure>

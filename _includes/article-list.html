@@ -1,0 +1,9 @@
+<ul class="articles">
+{%- for post in include.posts %}
+  <li>
+    <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+    <p>{{ post.description | escape }}</p>
+    {% include meta.html page=post %}
+  </li>
+{%- endfor %}
+</ul>

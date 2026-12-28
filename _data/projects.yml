@@ -1,0 +1,10 @@
+- name: MCP search + execute demo
+  about: An MCP server that covers a whole REST API with two tools. Runs without an API key, and works with your own OpenAPI file.
+  repo: https://github.com/halloshrikant/mcp-search-execute-demo
+  article: /blog/mcp-search-and-execute/
+  start: uv run demo.py
+- name: Home repo template
+  about: A starting point for giving a coding agent context across many repositories. Includes a two-repo demo.
+  repo: https://github.com/halloshrikant/home-repo-template
+  article: /blog/home-repo-pattern/
+  start: python3 home.py demo

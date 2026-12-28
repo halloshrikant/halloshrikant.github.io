@@ -1,0 +1,2 @@
+{%- assign words = include.page.content | strip_html | number_of_words -%}
+<p class="meta"><time datetime="{{ include.page.date | date_to_xmlschema }}">{{ include.page.date | date: "%-d %B %Y" }}</time><span>{{ words | plus: 199 | divided_by: 200 }} min read</span>{% for t in include.page.tags %}<a href="{{ '/topics/' | relative_url }}#{{ t | slugify }}">{{ t }}</a>{% endfor %}</p>
